@@ -1,0 +1,10 @@
+{
+  "name": "Светлый день",
+  "short_name": "Светлый день",
+  "description": "Личные инструменты для поддержки дня",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f7f5",
+  "theme_color": "#397d63",
+  "lang": "ru"
+}

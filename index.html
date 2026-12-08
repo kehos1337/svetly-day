@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Светлый день</title>
+    <meta name="theme-color" content="#397d63" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div>
+          <p class="eyebrow" id="today"></p>
+          <h1>Светлый день</h1>
+        </div>
+        <button class="icon-button" id="themeButton" type="button" aria-label="Переключить тему">◐</button>
+      </header>
+
+      <section class="card support-card">
+        <div>
+          <p class="card-label">Маленький шаг сегодня</p>
+          <h2 id="greeting">Как вам сейчас?</h2>
+        </div>
+        <button class="primary" id="openMoodButton" type="button">Отметить настроение</button>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <div class="card-heading">
+            <h2>Настроение</h2>
+            <span id="moodValue">Не отмечено</span>
+          </div>
+          <input id="mood" type="range" min="1" max="5" value="3" aria-label="Оценка настроения от 1 до 5" />
+          <div class="range-labels"><span>Тяжело</span><span>Хорошо</span></div>
+          <button class="secondary" id="saveMoodButton" type="button">Сохранить настроение</button>
+        </article>
+
+        <article class="card">
+          <div class="card-heading">
+            <h2>План на сегодня</h2>
+            <span id="taskProgress">0 из 3</span>
+          </div>
+          <div id="tasks" class="tasks">
+            <label><input type="checkbox" data-task="water" /> Выпить воды</label>
+            <label><input type="checkbox" data-task="walk" /> Выйти на 5 минут</label>
+            <label><input type="checkbox" data-task="contact" /> Написать близкому человеку</label>
+          </div>
+        </article>
+      </section>
+
+      <section class="grid">
+        <article class="card breathing-card">
+          <div class="card-heading">
+            <h2>Минута спокойствия</h2>
+            <span id="breathingStatus">Готово</span>
+          </div>
+          <div class="breathing-wrap">
+            <div class="breathing-circle" id="breathingCircle">
+              <span id="breathingText">Начать</span>
+            </div>
+          </div>
+          <button class="secondary" id="breathingButton" type="button">Запустить 60 секунд</button>
+        </article>
+
+        <article class="card">
+          <div class="card-heading">
+            <h2>История настроения</h2>
+            <button class="text-button" id="clearHistoryButton" type="button">Очистить</button>
+          </div>
+          <div id="history" class="history"></div>
+        </article>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <div class="card-heading">
+            <h2>Неделя настроения</h2>
+            <span id="weekAverage">Среднее: —</span>
+          </div>
+          <div id="weekChart" class="week-chart" aria-label="График настроения за неделю"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-heading">
+            <h2>Какое состояние сегодня?</h2>
+            <span>0–10</span>
+          </div>
+          <div class="sliders">
+            <label>Тревога <input id="anxiety" type="range" min="0" max="10" value="3" /></label>
+            <label>Качество сна <input id="sleep" type="range" min="0" max="10" value="5" /></label>
+            <label>Энергия <input id="energy" type="range" min="0" max="10" value="5" /></label>
+          </div>
+          <button class="secondary" id="saveStateButton" type="button">Сохранить состояние</button>
+        </article>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <div class="card-heading">
+            <h2>Дневник мыслей</h2>
+            <span>Личная запись</span>
+          </div>
+          <form id="thoughtForm" class="thought-form">
+            <label>Что произошло?<textarea id="situation" rows="2" placeholder="Кратко опишите ситуацию"></textarea></label>
+            <label>Какая мысль появилась?<textarea id="thought" rows="2" placeholder="Например: «Я справлюсь с труднее»"></textarea></label>
+            <label>Какой небольшой шаг поможет?<textarea id="action" rows="2" placeholder="Одно конкретное действие"></textarea></label>
+            <button class="secondary" type="submit">Сохранить запись</button>
+          </form>
+        </article>
+
+        <article class="card">
+          <div class="card-heading">
+            <h2>Фразы поддержки</h2>
+            <button class="text-button" id="nextPhraseButton" type="button">Другая фраза</button>
+          </div>
+          <blockquote id="supportPhrase" class="support-phrase">Мне не нужно решать всё прямо сейчас.</blockquote>
+          <button class="secondary" id="savePhraseButton" type="button">Сохранить в избранное</button>
+          <div id="savedPhrases" class="saved-phrases"></div>
+        </article>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <div class="card-heading">
+            <h2>Контакты поддержки</h2>
+            <span>Хранится на этом устройстве</span>
+          </div>
+          <form id="contactsForm" class="contacts-form">
+            <label>Близкий человек<input id="contactName" type="text" placeholder="Имя" /></label>
+            <label>Номер телефона<input id="contactPhone" type="tel" placeholder="+7..." /></label>
+            <button class="secondary" type="submit">Сохранить контакт</button>
+          </form>
+          <div id="contactResult" class="contact-result"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-heading">
+            <h2>Ресурсы помощи</h2>
+            <span>Региональные</span>
+          </div>
+          <div class="resource-links">
+            <a href="tel:112">Экстренная помощь: 112</a>
+            <a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer">Найти кризисную линию в своей стране</a>
+            <a href="https://www.who.int/health-topics/mental-health" target="_blank" rel="noopener noreferrer">Информация ВОЗ о психическом здоровье</a>
+          </div>
+          <button class="secondary" id="exportButton" type="button">Экспортировать данные</button>
+        </article>
+      </section>
+
+      <section class="card notification-card">
+        <div>
+          <p class="card-label">Ежедневное напоминание</p>
+          <h2 id="notificationStatus">Уведомления выключены</h2>
+        </div>
+        <div class="notification-controls">
+          <label for="notificationTime">Время</label>
+          <input id="notificationTime" type="time" value="19:00" />
+          <button class="secondary" id="notificationButton" type="button">Включить</button>
+          <button class="text-button" id="testNotificationButton" type="button">Проверить</button>
+        </div>
+      </section>
+
+      <aside class="crisis-card" id="crisisCard" hidden>
+        <strong>Если вам сейчас небезопасно оставаться одному или есть риск причинить себе вред:</strong>
+        <p>Позвоните в экстренную службу 112 или обратитесь в местный кризисный центр. Можно отправить близкому человеку сообщение прямо сейчас.</p>
+        <a class="primary" href="tel:112">Позвонить 112</a>
+      </aside>
+
+      <footer>
+        Это приложение поддерживает полезные привычки, но не заменяет консультацию врача или психолога.
+        Если состояние не улучшается или мешает жизни — важно обратиться к специалисту.
+      </footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
